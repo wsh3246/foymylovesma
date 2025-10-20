@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>🎵 Songs That Remind Me of You</title>
+  <link rel="stylesheet" href="style.css"/>
+  <style>
+    body {
+      background: linear-gradient(to bottom right, #ffd6e8, #ffc2de);
+      font-family: 'Poppins', sans-serif;
+      margin: 0;
+      padding: 0;
+    }
+
+    .nav-bar {
+      text-align: center;
+      margin: 20px auto;
+    }
+
+    .nav-bar a {
+      background: #fff;
+      color: #d63384;
+      border-radius: 30px;
+      padding: 10px 25px;
+      margin: 10px;
+      text-decoration: none;
+      font-weight: 600;
+      display: inline-block;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.15);
+      transition: all 0.3s;
+    }
+
+    .nav-bar a:hover {
+      background: #ffe6f0;
+      transform: scale(1.05);
+    }
+
+    main {
+      text-align: center;
+      padding: 50px 20px;
+    }
+
+    h2 {
+      color: #d63384;
+      font-family: 'Dancing Script', cursive;
+      font-size: 2.2em;
+      margin-bottom: 30px;
+    }
+
+    .music-list {
+      background-color: rgba(255, 255, 255, 0.95);
+      max-width: 700px;
+      margin: 0 auto;
+      border-radius: 20px;
+      box-shadow: 0 5px 20px rgba(0,0,0,0.15);
+      padding: 30px;
+      text-align: left;
+    }
+
+    .song {
+      display: flex;
+      align-items: center;
+      background: #fff;
+      border: 2px solid #ffb6c1;
+      border-radius: 12px;
+      padding: 12px 18px;
+      margin: 15px 0;
+      box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+      transition: transform 0.3s;
+    }
+
+    .song:hover {
+      transform: scale(1.03);
+    }
+
+    .song-icon {
+      font-size: 1.8em;
+      color: #d63384;
+      margin-right: 15px;
+    }
+
+    .song-info {
+      flex: 1;
+    }
+
+    .song-title {
+      font-weight: 600;
+      color: #d63384;
+      font-size: 1.1em;
+    }
+
+    .song-artist {
+      color: #666;
+      font-size: 0.95em;
+    }
+
+    audio {
+      width: 100%;
+      margin-top: 8px;
+      outline: none;
+    }
+
+    .return-button {
+      display: inline-block;
+      margin-top: 30px;
+      background-color: #fff;
+      color: #d63384;
+      text-decoration: none;
+      padding: 10px 20px;
+      border-radius: 30px;
+      font-weight: bold;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+      transition: background 0.3s, transform 0.2s;
+    }
+
+    .return-button:hover {
+      background-color: #ffe6f0;
+      transform: scale(1.05);
+    }
+
+    @media (max-width: 600px) {
+      .song {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+
+      .song-icon {
+        margin-bottom: 8px;
+      }
+
+      audio {
+        width: 100%;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="nav-bar">
+    <a href="love.html">💌 Love Letter</a>
+    <a href="music.html">🎵 Music</a>
+    <a href="notes.html">📝 Notes</a>
+    <a href="gallery.html">📸 Gallery</a>
+  </div>
+
+  <main>
+    <h2>Songs that remind me of you 💖</h2>
+
+    <div class="music-list">
+
+      <div class="song">
+        <div class="song-icon">🎶</div>
+        <div class="song-info">
+          <div class="song-title">Cry For Me</div>
+          <div class="song-artist">The Weeknd</div>
+          <audio id="cryforme" controls>
+            <source src="Cry For Me.mp3" type="audio/MP3">
+            Your browser does not support the audio tag.
+          </audio>
+        </div>
+      </div>
+
+      <div class="song">
+        <div class="song-icon">🎵</div>
+        <div class="song-info">
+          <div class="song-title">What You Need</div>
+          <div class="song-artist">The Weeknd</div>
+          <audio controls>
+            <source src="The Weeknd - What You Need.mp3" type="audio/MP3">
+            Your browser does not support the audio tag.
+          </audio>
+        </div>
+      </div>
+
+      <div class="song">
+        <div class="song-icon">💞</div>
+        <div class="song-info">
+          <div class="song-title">My Bubble Gum</div>
+          <div class="song-artist">Rasheeda</div>
+          <audio id="bubblegum" controls>
+            <source src="My Bubble Gum.mp3" type="audio/MP3">
+            Your browser does not support the audio tag.
+          </audio>
+        </div>
+      </div>
+
+      <a href="main.html" class="return-button">← Return</a>
+
+    </div>
+  </main>
+
+  <script>
+    const audios = document.querySelectorAll("audio");
+
+    audios.forEach(audio => {
+      // Volume par défaut
+      audio.volume = 0.5;
+
+      // Exceptions à 25%
+      if (audio.id === "bubblegum" || audio.id === "cryforme") {
+        audio.volume = 0.25;
+      }
+
+      // Lecture exclusive : stoppe les autres
+      audio.addEventListener("play", () => {
+        audios.forEach(other => {
+          if (other !== audio) {
+            other.pause();
+          }
+        });
+      });
+    });
+  </script>
+
+</body>
+</html>

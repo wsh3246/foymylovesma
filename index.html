@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Entrée secrète 💌</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    .login-box {
+      background-color: rgba(255, 255, 255, 0.95);
+      padding: 40px;
+      border-radius: 20px;
+      box-shadow: 0 0 25px rgba(0,0,0,0.25);
+      max-width: 400px;
+      margin: 120px auto;
+      text-align: center;
+      animation: fadeIn 1s ease;
+    }
+
+    h1 {
+      font-family: 'Dancing Script', cursive;
+      color: #d63384;
+      font-size: 2.8em;
+      margin-bottom: 10px;
+    }
+
+    p {
+      font-size: 1.1em;
+      color: #444;
+      margin-bottom: 20px;
+    }
+
+    input[type="password"] {
+      padding: 12px;
+      border-radius: 8px;
+      border: 1px solid #ccc;
+      width: 80%;
+      max-width: 250px;
+      font-size: 1em;
+    }
+
+    button {
+      margin-top: 20px;
+      padding: 10px 20px;
+      background-color: #d63384;
+      color: white;
+      border: none;
+      border-radius: 10px;
+      cursor: pointer;
+      font-size: 1em;
+      transition: 0.3s;
+    }
+
+    button:hover {
+      background-color: #b72b6c;
+      transform: scale(1.05);
+    }
+
+    #message {
+      margin-top: 15px;
+      font-weight: bold;
+      color: #d63384;
+      font-size: 1.1em;
+    }
+  </style>
+</head>
+<body>
+  <div class="login-box">
+    <h1>hey baby 💕</h1>
+    <p>enter the password (it’s our date so you know)</p>
+    <input type="password" id="password" placeholder="password">
+    <br>
+    <button onclick="verifierMotDePasse()">Entrer</button>
+    <p id="message"></p>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
